@@ -542,6 +542,9 @@ $('replay').addEventListener('click',()=>{
   showPart(0);
 });
 
+/* try to start the song by itself; browsers only allow this sometimes, otherwise the first tap does it */
+try{bgm.volume=0;const ap=bgm.play();if(ap&&ap.then)ap.then(()=>{if(phase===-1)begin()}).catch(()=>{})}catch(e){}
+['touchstart','keydown','wheel'].forEach(ev=>addEventListener(ev,()=>{if(phase===-1)begin()},{once:true,passive:true}));
 requestAnimationFrame(draw);
 })();
 </script>
